@@ -1,32 +1,316 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PatchPilot | Login</title>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="PatchPilot vulnerability remediation management.">
+  <title>PatchPilot | Take control of your vulnerabilities</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="login">
-  <a class="skip" href="#main">Skip to content</a>
-  <main id="main">
-    <div class="card login-box">
-      <h1>PatchPilot</h1>
-      <p class="muted">Vulnerability Remediation Manager. Sign in to continue.</p>
-      <div id="message" role="alert" aria-live="assertive"></div>
-      <form id="login-form" autocomplete="off">
-        <div class="field">
-          <label for="username">Username</label>
-          <input type="text" id="username" name="username" required maxlength="50" autocomplete="username">
-        </div>
-        <div class="field">
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" required maxlength="100" autocomplete="current-password">
-        </div>
-        <button type="submit">Sign in</button>
-      </form>
-      <p class="muted" id="mock-hint"></p>
+
+<body class="landing">
+
+  <header class="landing-nav">
+    <a href="index.html" class="brand">PatchPilot</a>
+
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#workflow">How it works</a>
+      <a href="#security">Security</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="login.html">Sign in</a>
+      <a href="register.html" class="btn pill">
+        Get started
+      </a>
     </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+
+      <span class="hero-tag">
+        Vulnerability Remediation Management
+      </span>
+
+      <h1>
+        Identify threats.<br>
+        <span class="gradient-text">
+          Remediate with confidence.
+        </span>
+      </h1>
+
+      <p>
+        Centralise vulnerability findings, prioritise
+        security risks and manage the entire remediation
+        lifecycle from one unified platform.
+      </p>
+
+      <div class="hero-actions">
+        <a href="register.html" class="btn pill">
+          Get started &rarr;
+        </a>
+
+        <a href="login.html" class="btn secondary pill">
+          Sign in
+        </a>
+      </div>
+
+      <p style="font-size:12px; margin-top:18px;">
+        Risk-based prioritisation.
+        Secure workflows.
+        Complete accountability.
+      </p>
+
+    </section>
+
+    <section class="product-preview">
+
+      <div class="preview-layout">
+
+        <aside class="preview-sidebar">
+
+          <div class="brand" style="font-size:17px;">
+            PatchPilot
+          </div>
+
+          <p style="margin-top:30px;">WORKSPACE</p>
+
+          <p class="selected">Dashboard</p>
+          <p>Vulnerabilities</p>
+          <p>Import findings</p>
+          <p>Remediation</p>
+          <p>Audit logs</p>
+          <p>Configuration</p>
+
+        </aside>
+
+        <div class="preview-main">
+
+          <h2>Security overview</h2>
+
+          <p class="muted">
+            Illustrative dashboard preview
+          </p>
+
+          <div class="metrics">
+
+            <div class="metric">
+              <div class="metric-label">Findings</div>
+              <div class="metric-value">17</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">Active</div>
+              <div class="metric-value">14</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">Overdue</div>
+              <div class="metric-value">12</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">Verified fixes</div>
+              <div class="metric-value">1</div>
+            </div>
+
+          </div>
+
+          <div class="preview-bars">
+
+            <h3>Findings by severity</h3>
+
+            <div class="bar-line">
+              <span>Critical</span>
+              <div class="bar-track">
+                <div class="bar-fill"
+                     style="width:83%;background:#ef6464">
+                </div>
+              </div>
+              <span>5</span>
+            </div>
+
+            <div class="bar-line">
+              <span>High</span>
+              <div class="bar-track">
+                <div class="bar-fill"
+                     style="width:100%;background:#f59b48">
+                </div>
+              </div>
+              <span>6</span>
+            </div>
+
+            <div class="bar-line">
+              <span>Medium</span>
+              <div class="bar-track">
+                <div class="bar-fill"
+                     style="width:67%;background:#eabf48">
+                </div>
+              </div>
+              <span>4</span>
+            </div>
+
+            <div class="bar-line">
+              <span>Low</span>
+              <div class="bar-track">
+                <div class="bar-fill"
+                     style="width:33%;background:#4dc990">
+                </div>
+              </div>
+              <span>2</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="features" class="features-section">
+
+      <div class="section-title">
+
+        <span class="hero-tag">
+          Platform capabilities
+        </span>
+
+        <h2 style="margin-top:20px;">
+          Everything you need to manage security risks.
+        </h2>
+
+        <p>
+          From scanner imports to verified remediation.
+        </p>
+
+      </div>
+
+      <div class="features-grid">
+
+        <article class="feature-card">
+          <span class="feature-icon">&#8599;</span>
+          <h3>Intelligent importing</h3>
+          <p>
+            Import CSV and JSON scanner reports with
+            validation and automatic duplicate detection.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">&#9670;</span>
+          <h3>Risk-based prioritisation</h3>
+          <p>
+            Prioritise vulnerabilities using CVSS,
+            asset criticality and internet exposure.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">&#9719;</span>
+          <h3>SLA management</h3>
+          <p>
+            Establish remediation deadlines based on
+            vulnerability severity and configurable rules.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">&#10003;</span>
+          <h3>Remediation tracking</h3>
+          <p>
+            Track vulnerability status from detection
+            to remediation and verification.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">&#8635;</span>
+          <h3>Retest verification</h3>
+          <p>
+            Record remediation evidence and reopen
+            vulnerabilities when verification fails.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">&#9776;</span>
+          <h3>Audit accountability</h3>
+          <p>
+            Maintain detailed records of security
+            actions and administrative changes.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <section id="workflow" class="features-section">
+
+      <div class="section-title">
+        <h2>A structured remediation workflow.</h2>
+
+        <p>
+          Manage vulnerabilities from discovery to resolution.
+        </p>
+      </div>
+
+      <div class="features-grid">
+
+        <article class="feature-card">
+          <span class="hero-tag">01</span>
+          <h3 style="margin-top:20px;">Import</h3>
+          <p>Upload and validate scanner findings.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="hero-tag">02</span>
+          <h3 style="margin-top:20px;">Prioritise</h3>
+          <p>Calculate risk and assign remediation owners.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="hero-tag">03</span>
+          <h3 style="margin-top:20px;">Remediate</h3>
+          <p>Track fixes, retest and verify the results.</p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <section id="security" class="cta-section">
+
+      <span class="hero-tag">Built around security</span>
+
+      <h2 style="margin-top:20px;">
+        Security starts with accountability.
+      </h2>
+
+      <p class="muted">
+        Role-based access control, protected sessions,
+        input validation and comprehensive audit logging.
+      </p>
+
+      <a href="register.html" class="btn pill">
+        Create your account
+      </a>
+
+    </section>
+
   </main>
-  <script src="app.js"></script>
+
+  <footer>
+    PatchPilot &copy; 2026.
+    Vulnerability Remediation Management.
+  </footer>
+
 </body>
 </html>
