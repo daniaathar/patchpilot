@@ -5,32 +5,29 @@ Team: Rida (backend), Hareem (engine A), Easha (engine B), Dania (frontend + doc
 
 Flow: **Upload > Clean > Rank > Time > Owner > Check again > Count**
 
-## Folder map
+Local synthetic coursework demo, using Node.js 22, Express, SQLite, HTML/CSS/JavaScript and Chart.js.
 
-```
-server/     Rida   (Express, SQLite, auth, API)
-engine/     Hareem: importer, dedupe, score | Easha: sla, owner, workflow, retest, metrics
-frontend/   Dania  (HTML, CSS, JS, Chart.js)
-fixtures/   Hareem (safe sample CSV and JSON)
-tests/      everyone adds their own tests
-docs/       threat model, test plan, guides, demo script, report
+## Run
+
+```powershell
+npm ci
+npm start
 ```
 
-## Run the frontend alone (mock mode)
+Open http://localhost:3000. See [setup guide](docs/setup_guide.md) for demo accounts, optional registration, backup and migration. The project is not intended for network deployment or real vulnerability data.
 
-No backend needed:
+## Evaluate
 
+```powershell
+npm test
+node evaluate_rules.js
+node full_bench.js
 ```
-cd frontend
-npx serve .        # or: python3 -m http.server 8080
-```
 
-Open `http://localhost:8080`. Mock logins: `admin`, `analyst`, `viewer` (any password).
+- `engine/`: import, deduplication, scoring, SLA, ownership, workflow, retest, metrics.
+- `server/`: API, authentication, SQLite and audit logging.
+- `frontend/`: original navy/violet interface and role-specific pages.
+- `fixtures/`, `tests/`: synthetic examples and tests.
+- `docs/`: setup, guides, proposal mapping, evaluation, threat model, report and demo script.
 
-To use the real API, set `const USE_MOCK = false;` at the top of `frontend/app.js`.
-
-## Git workflow (short)
-
-- Each person works only in their own folders (see map above).
-- `git pull` before you start, `git add . && git commit -m "message" && git push` when done.
-- Never commit `node_modules/` or database files.
+Read [CHANGELOG](CHANGELOG.md) and [manual testing guide](docs/TESTING_GUIDE.md) before evaluating. Never commit databases, session secrets, node_modules or real scanner exports.
