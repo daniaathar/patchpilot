@@ -72,3 +72,6 @@ interact with target systems. It is purely a data management and reporting appli
 **Responsible disclosure.**
 If a user discovers a vulnerability in PatchPilot itself, they should report it privately to
 the project team rather than disclosing it publicly before a fix is available.
+
+## Final version limitations
+Local loopback only, public synthetic demo credentials, no real data. Registration disabled by default and shared dataset only if demo operator opts in. Retests are manually supplied evidence, not scanner execution. Rule evaluations use controlled synthetic labels, not real-world accuracy. Expiry is enforced on authenticated API access; no background scheduler. Historic scores with missing original configuration cannot be fully reproduced.
