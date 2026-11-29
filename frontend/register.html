@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>PatchPilot | Create account</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="register.js" defer></script>
+</head>
+
+<body>
+
+  <div class="auth-layout">
+
+    <aside class="auth-brand-panel">
+
+      <a href="index.html" class="brand">
+        PatchPilot
+      </a>
+
+      <h1>
+        Your journey to better
+        <span class="gradient-text">
+          security starts here.
+        </span>
+      </h1>
+
+      <p>
+        Create your account and gain visibility
+        into your vulnerability management workspace.
+      </p>
+
+      <ul class="auth-benefits">
+        <li>Centralised security findings</li>
+        <li>Real-time remediation visibility</li>
+        <li>Secure access controls</li>
+      </ul>
+
+    </aside>
+
+    <main class="auth-form-panel">
+
+      <div class="auth-card">
+
+        <a href="index.html">
+          &larr; Back to home
+        </a>
+
+        <h1>Create your account.</h1>
+
+        <p class="muted">
+          Get started with PatchPilot.
+        </p>
+
+        <div id="message" aria-live="polite"></div>
+
+        <form id="register-form">
+
+          <div class="field">
+
+            <label for="username">Username</label>
+
+            <input id="username"
+                   type="text"
+                   minlength="3"
+                   maxlength="30"
+                   autocomplete="username"
+                   placeholder="Choose a username"
+                   required>
+
+          </div>
+
+          <div class="field">
+
+            <label for="password">Password</label>
+
+            <input id="password"
+                   type="password"
+                   minlength="12"
+                   autocomplete="new-password"
+                   placeholder="Create a strong password"
+                   required>
+
+            <small>At least 12 characters.</small>
+
+          </div>
+
+          <div class="field">
+
+            <label for="confirm-password">
+              Confirm password
+            </label>
+
+            <input id="confirm-password"
+                   type="password"
+                   autocomplete="new-password"
+                   placeholder="Confirm your password"
+                   required>
+
+          </div>
+
+          <p class="muted" style="font-size:12px;">
+            Registration is available only when enabled by the local demo operator. New accounts receive read-only access.
+            Additional permissions require administrator approval.
+          </p>
+
+          <button id="register-btn" type="submit">
+            Create account &rarr;
+          </button>
+
+        </form>
+
+        <p class="auth-footer">
+          Already have an account?
+          <a href="login.html">Sign in</a>
+        </p>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
