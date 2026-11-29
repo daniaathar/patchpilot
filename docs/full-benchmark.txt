@@ -1,0 +1,26 @@
+Full pipeline (score + SLA + owner + metrics) for 1000 findings: 14.69 ms
+Sample metrics -> {
+  "total": 1000,
+  "open": 1000,
+  "overdue": 630,
+  "fixed": 0,
+  "byPriority": {
+    "Critical": 76,
+    "High": 222,
+    "Medium": 332,
+    "Low": 370
+  },
+  "byOwner": {
+    "Web Team": 125,
+    "Database Team": 125,
+    "App Team": 125,
+    "Network Team": 125,
+    "Windows Team": 125,
+    "API Team": 125,
+    "Storage Team": 125,
+    "Unassigned": 125
+  },
+  "slaPercent": 37,
+  "avgDaysToFix": 0,
+  "reopenRate": 33.3
+}
