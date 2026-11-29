@@ -1,54 +1,204 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PatchPilot | Finding detail</title>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>PatchPilot | Finding details</title>
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
+
 <body data-page="detail">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="top" id="top"></header>
-  <main id="main">
-    <p><a href="dashboard.html">&larr; Back to dashboard</a></p>
-    <h1 id="title">Finding</h1>
-    <div id="message" role="alert" aria-live="assertive"></div>
 
-    <section class="grid cols-2">
-      <div class="card"><h2>Summary</h2><dl class="kv" id="summary"></dl></div>
-      <div class="card"><h2>Why this score?</h2><ul class="plain" id="reasons"></ul>
-        <h2 style="margin-top:16px">Deadline</h2><p id="deadline"></p></div>
-    </section>
+  <header id="top"></header>
 
-    <section class="card" id="actions-card" hidden>
-      <h2>Actions</h2>
-      <div class="btn-row" id="actions"></div>
-      <form id="reason-form" hidden style="margin-top:14px">
-        <div class="field"><label for="reason-text" id="reason-label">Written reason</label>
-          <textarea id="reason-text" maxlength="500" required></textarea></div>
-        <div class="field" id="end-date-field" hidden><label for="end-date">Accepted until (end date)</label>
-          <input type="date" id="end-date"></div>
-        <div class="btn-row"><button type="submit">Save</button><button type="button" class="secondary" id="reason-cancel">Cancel</button></div>
+  <main>
+
+    <a href="dashboard.html">
+      &larr; Back to dashboard
+    </a>
+
+    <div class="page-heading" style="margin-top:25px;">
+
+      <span class="hero-tag">
+        Vulnerability details
+      </span>
+
+      <h1 id="title" style="margin-top:15px;">
+        Loading finding...
+      </h1>
+
+      <p>
+        Review vulnerability information and manage remediation.
+      </p>
+
+    </div>
+
+    <div id="message" aria-live="polite"></div>
+
+    <div class="grid-2">
+
+      <section class="card">
+
+        <h2>Finding summary</h2>
+
+        <dl id="summary"></dl>
+
+      </section>
+
+      <section class="card">
+
+        <h2>Risk score explanation</h2>
+
+        <ul id="reasons"></ul>
+
+        <h3 style="margin-top:30px;">
+          Remediation deadline
+        </h3>
+
+        <p id="deadline"></p>
+
+      </section>
+
+    </div>
+
+    <section id="actions-card" class="card" hidden>
+
+      <h2>Remediation actions</h2>
+
+      <p class="muted">
+        Update the current vulnerability workflow.
+      </p>
+
+      <div id="actions"></div>
+
+      <form id="reason-form"
+            style="margin-top:25px;"
+            hidden>
+
+        <div class="field">
+
+          <label id="reason-label" for="reason-text">
+            Reason
+          </label>
+
+          <textarea id="reason-text"
+                    maxlength="500"
+                    required>
+          </textarea>
+
+        </div>
+
+        <div id="end-date-field" class="field" hidden>
+
+          <label for="end-date">
+            Risk acceptance expiry date
+          </label>
+
+          <input id="end-date" type="date">
+
+        </div>
+
+        <button type="submit">Confirm action</button>
+
+        <button id="reason-cancel"
+                class="secondary"
+                type="button">
+          Cancel
+        </button>
+
       </form>
+
     </section>
 
-    <section class="card" id="retest-card" hidden>
-      <h2>Retest</h2>
+    <section id="retest-card" class="card" hidden>
+
+      <h2>Remediation verification</h2>
+
+      <p class="muted">
+        Verify the applied fix and record supporting evidence.
+      </p>
+
       <form id="retest-form">
-        <div class="field"><label for="retest-result">Result</label>
-          <select id="retest-result"><option value="pass">Pass (fixed)</option><option value="fail">Fail (reopen)</option></select></div>
-        <div class="field"><label for="retest-evidence">Evidence (required, max 500 characters)</label>
-          <textarea id="retest-evidence" maxlength="500" required></textarea></div>
-        <button type="submit">Submit retest</button>
+
+        <div class="field">
+
+          <label for="retest-result">Retest result</label>
+
+          <select id="retest-result">
+
+            <option value="pass">
+              Pass — remediation verified
+            </option>
+
+            <option value="fail">
+              Fail — vulnerability persists
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="field">
+
+          <label for="retest-evidence">
+            Evidence (maximum 500 characters)
+          </label>
+
+          <textarea id="retest-evidence"
+                    maxlength="500"
+                    placeholder="Describe the verification results..."
+                    required></textarea>
+
+        </div>
+
+        <button type="submit">
+          Submit retest
+        </button>
+
       </form>
+
     </section>
 
-    <section class="card"><h2>History</h2><ul class="timeline" id="history"></ul></section>
+    <section class="card">
+
+      <h2>Activity history</h2>
+
+      <p class="muted">
+        Recorded remediation actions and verification results.
+      </p>
+
+      <ul id="history"></ul>
+
+    </section>
+
   </main>
-  <dialog id="confirm"><form method="dialog">
-    <h2 id="confirm-title">Are you sure?</h2><p id="confirm-text"></p>
-    <div class="btn-row"><button value="yes" id="confirm-yes">Yes, continue</button><button value="no" class="secondary">Cancel</button></div>
-  </form></dialog>
-  <script src="app.js"></script>
+
+  <dialog id="confirm">
+
+    <form method="dialog">
+
+      <h2>Confirm action</h2>
+
+      <p id="confirm-text"></p>
+
+      <div class="dialog-actions">
+
+        <button value="no" class="secondary">
+          Cancel
+        </button>
+
+        <button value="yes">
+          Confirm
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
 </body>
 </html>
