@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>PatchPilot | Sign in</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body data-page="login">
+
+  <div class="auth-layout">
+
+    <aside class="auth-brand-panel">
+
+      <a href="index.html" class="brand">
+        PatchPilot
+      </a>
+
+      <h1>
+        A smarter approach to
+        <span class="gradient-text">
+          vulnerability management.
+        </span>
+      </h1>
+
+      <p>
+        Manage security findings, track remediation
+        and protect your organisation.
+      </p>
+
+      <ul class="auth-benefits">
+        <li>Risk-based vulnerability prioritisation</li>
+        <li>Configurable remediation deadlines</li>
+        <li>Secure role-based access</li>
+        <li>Complete audit accountability</li>
+      </ul>
+
+    </aside>
+
+    <main class="auth-form-panel">
+
+      <div class="auth-card">
+
+        <a href="index.html">
+          &larr; Back to home
+        </a>
+
+        <h1>Welcome back.</h1>
+
+        <p class="muted">
+          Sign in to your PatchPilot workspace.
+        </p>
+
+        <div id="message" aria-live="polite"></div>
+
+        <form id="login-form">
+
+          <div class="field">
+
+            <label for="username">Username</label>
+
+            <input id="username"
+                   name="username"
+                   type="text"
+                   placeholder="Enter your username"
+                   autocomplete="username"
+                   required>
+
+          </div>
+
+          <div class="field">
+
+            <label for="password">Password</label>
+
+            <input id="password"
+                   name="password"
+                   type="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   required>
+
+          </div>
+
+          <button type="submit">
+            Sign in &rarr;
+          </button>
+
+        </form>
+
+        <p id="mock-hint" class="muted"></p>
+
+        <p class="auth-footer">
+          Don't have an account?
+          <a href="register.html">Create account</a>
+        </p>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
