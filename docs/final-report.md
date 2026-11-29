@@ -1,68 +1,33 @@
 # PatchPilot: Vulnerability Remediation Manager
-
 Class 2, Group 8 | Rida, Hareem, Easha, Dania
 
-> Assembly note (Dania): every claim must link to a test (T1..T6, T-final) or a screenshot. Replace every `[PASTE ...]` line with the real material from the owner named in brackets.
+## 1. Problem and scope
+PatchPilot turns authorized synthetic scanner exports into validated, deduplicated, prioritized, assigned and verified remediation work. It does not scan, exploit or patch real systems. Its seven modules are import, deduplication, context scoring, SLA, ownership, retest evidence and metrics (FR-1–FR-7). See `PROPOSAL_COMPLIANCE.md` for traceability.
 
-## 1. Project overview
+## 2. Architecture and security
+The browser presents validated inputs and explainable outputs; Express enforces sessions, roles, CSRF and safe errors; independent engine functions implement policies; SQLite persists findings, configuration and append-only audit records; synthetic fixtures and tests supply reproducible inputs. See `PatchPilot_Data_Flow_Diagram.pptx` and `threat_model.md` for trust boundaries and mapped threats. The final local server uses a random per-process session secret by default, binds to loopback, stores bcrypt hashes and restricts self-registration to explicit synthetic-demo opt-in. Audit rows have update/delete protection in the schema, not cryptographic tamper-proofing. The original public demo users are intentionally retained for coursework. No production deployment is claimed.
 
-PatchPilot is a small website that helps a security team fix computer weaknesses in the right order. Security scanners give a big, messy list of problems (called findings). PatchPilot lets a user upload that list as a CSV or JSON file, cleans it by removing duplicates, ranks each problem with a score (how dangerous the problem is plus how important the computer is), gives it a deadline (SLA), picks an owner who must fix it, and later checks again (retest) to see if the fix worked. If the retest fails, the problem is reopened. A dashboard shows simple numbers and charts, every action is written in an audit log, and only allowed people (admin, analyst, viewer) can do things.
+## 3. Decision logic and interface
+The default score is CVSS × 6 + asset criticality points (0/10/20/30) + 10 for internet-facing assets, capped at 100. Priority bands start at 40, 60 and 80. Reasons, algorithm version, weights and thresholds are stored for new scores; recalculation retains historical decisions. Owner assignment uses asset prefixes. Default SLA days are 7/14/30/90 for Critical/High/Medium/Low. The workflow is open → in_progress → awaiting_retest → fixed on pass or reopened on fail. A failed retest starts a fresh SLA period; accepted risk requires a reason and future date and reopens at expiry. Viewer, Analyst and Admin have distinct server-enforced permissions. The existing navy/violet interface includes landing, sign-in, registration, dashboard, import, finding details and admin. Active SLA compliance is the proportion of active findings not overdue, not historical on-time resolution. Reopen rate is currently reopened findings divided by all findings.
 
-Seven steps: Upload > Clean > Rank > Time > Owner > Check again > Count.
+## 4. Results and evidence
+The final automated suite ran twice in the Linux Node.js 22.16.0 environment, with **139/139 passing**, no skipped or cancelled tests. See `final-test-output.txt` and `final-test-rerun.txt`. This exceeds the proposal's minimum 80%; it does not establish absence of all critical defects. Browser and Windows regression remain for the team to execute.
 
-| Step | Requirement | What it does | Evidence |
-|---|---|---|---|
-| Upload | FR-1 | Imports CSV/JSON, rejects bad files and rows | Screenshots 03, 04; test T1 |
-| Clean | FR-2 | Removes duplicates (same CVE on same asset) | Screenshot 03; test T1 |
-| Rank | FR-3 | Score from CVSS plus asset importance, with reasons | Screenshot 05 |
-| Time | FR-4 | SLA deadline by priority, overdue flag | Screenshot 02; test T2 |
-| Owner | FR-5 | Assigns each finding to a team | Screenshot 05 |
-| Check again | FR-6 | Retest: pass = fixed, fail = reopened | Screenshot 05; test T5 |
-| Count | FR-7 | Metrics, charts, SLA compliance | Screenshot 02 |
+| Case | Input | Expected | Actual | Evidence | Result |
+|---|---|---|---|---|---|
+| T1 | sample_good.csv, repeated | 17 unique, 3 duplicate; repeat 0 new | 17/3 and 0/20 | T1, TF-4 | Pass |
+| T2 | Critical 7-day SLA, then 5 days | Due Oct 8 then Oct 6 | Dates matched and audit recorded | TF-10, sla.test.js | Pass |
+| T3 | Analyst/admin risk acceptance, expired date | Analyst denied; admin allowed; expiry reopens | Assertions passed | final_improvements.test.js | Pass |
+| T4 | Analyst marks false positive with reason | Excluded from active overdue | Workflow and metrics assertions passed | workflow.test.js, metrics.test.js | Pass (engine) |
+| T5 | Pending retest fails, then passes after new work | Reopened with new SLA; pass persists fixedAt | API assertions passed | final_improvements.test.js | Pass |
+| T6 | Viewer/analyst restrictions | 403, denial logged | Role checks and import denial matched | t6_auth.test.js, TF-3b, TF-6 | Pass |
+| T-final | Invalid, oversized, unsupported, missing CSRF, repeated upload, recovery | Safe errors; no unintended inserts; persistent records | 16/16 original integration tests passed | tfinal.test.js | Pass |
+| Registration | Missing CSRF, role injection, weak password, duplicate, disabled mode | Denied; successful account viewer only, hash stored | API and DB assertions passed | final_improvements.test.js | Pass |
 
-## 2. Architecture and security design (Rida)
+The migration was also run twice on a private copy of the supplied database: 17 findings and 4 users were retained and all four new columns existed. The database is not packaged. Screenshot evidence for the redesigned final release should be collected by the team using `TESTING_GUIDE.md`; historical screenshots must not be presented as new evidence.
 
-[PASTE: data-flow diagram with Browser, API, Engine, Database, Logs and trust boundaries]
+## 5. Quantitative evaluation
+`evaluate_rules.js` uses independently assigned labels on synthetic cases. A positive is a duplicate or invalid record, respectively. For each 100-case dataset: TP 50, TN 50, FP 0, FN 0. Six labelled priority examples correctly covered all four priority categories (6/6). This is controlled scenario coverage, not code coverage or real-world detection accuracy. Ten timed runs of JSON parse + dedupe + score on 1,000 records gave median 8.46 ms (min 5.13, max 19.89). A separate 1,000-record score + SLA + owner + metrics run took 14.69 ms. Raw results: `rule-evaluation.json`, `full-benchmark.txt`. Hardware and run variation apply; rerun locally before presenting results as Windows measurements.
 
-### Threat model (8 or more threats)
-[PASTE: threats and fixes table from Rida. Suggested threats: SQL injection, stolen password, CSRF, huge file upload, CSV formula injection, viewer opening admin page, log leaking secrets, brute-force login]
-
-## 3. User interface (Dania)
-
-The frontend has five screens: Login, Dashboard, Import, Finding Detail and Admin. It is plain HTML, CSS and JavaScript with Chart.js for the charts.
-
-Design choices that support security and usability:
-- All text from the server is placed on the page with `textContent`, never `innerHTML`, so injected scripts cannot run.
-- Friendly messages for every error code (E_AUTH, E_FORBIDDEN, E_VALIDATION, E_TOO_BIG, E_RATE, E_SERVER); raw server text is never shown.
-- "Are you sure?" confirmation before accepting a risk and before saving rule changes.
-- Client-side checks (file type and 1 MB limit) before upload, in addition to the server checks.
-- Labels on all inputs, keyboard focus outlines, a "skip to content" link, good contrast, and a layout that works on phone-size screens.
-- A `USE_MOCK` switch lets the screens run on sample JSON files when the backend is not available.
-
-Screenshots: `docs/screenshots/01-login.png` to `08-viewer-denied.png`.
-
-## 4. Test plan and results (Easha)
-
-[PASTE: results table with columns ID, input, expected, actual, evidence, pass/fail for T1 to T6 and T-final, plus Hareem's 12+ extra tests]
-
-Pass rate: [PASTE: x of y = z% (must be at least 80%)]
-Decision speed: [PASTE: time to score + SLA + owner for 1000 findings]
-Import measurements: [PASTE from Hareem: bad rows caught, false positives or misses, time for 1000 rows]
-
-## 5. Guides
-
-- User Guide: `docs/user-guide.md`
-- Admin Guide: `docs/admin-guide.md`
-- Setup guide: [PASTE: link to Rida's setup guide]
-
-## 6. Limitations and ethics (Hareem)
-
-[PASTE: half-page statement. Key points: data is fake; approved local use only; the tool does not scan or attack anything; scoring is a simple rule and not perfect; a human must review decisions.]
-
-## 7. Final checklist
-
-- [ ] App runs from VS Code using the setup guide on a fresh laptop; sample data is fake and sanitized
-- [ ] FR-1 to FR-7 demonstrable
-- [ ] T1 to T6 and T-final recorded with input, expected, actual, evidence, pass/fail
-- [ ] At least 80% of automated tests pass; no open critical problem in authorization, injection, secret exposure or file upload
-- [ ] Source code, setup guide, sample data, diagrams, threat model (8+), test plan and results, user and admin guide, limitations and ethics statement, final report, demo
+## 6. Limitations, ethics and delivery
+Use only synthetic data locally; retest results are supplied evidence, not actual scanner actions. The risk model is transparent and configurable, not predictive. Historical configuration missing from the old database cannot be reconstructed with certainty. Expired risks reopen on authenticated access, not a background timer. Registration is off by default; shared dataset access is only appropriate for a controlled local demo. Known demo credentials, HTTP loopback and in-memory sessions are not production architecture. See `limitations_and_ethics.md`, `setup_guide.md`, `user-guide.md`, `admin-guide.md`, `demo-script.md` and `TESTING_GUIDE.md`. Before submission, execute the final browser checks, collect screenshots, rerun tests on the assessment laptop, and review threat model/diagram and all report claims with team members.
