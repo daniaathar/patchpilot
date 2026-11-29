@@ -99,6 +99,7 @@ function parseCsvText(text) {
       }
     }
   }
+  if (inQuotes) return []; // reject unterminated quoted fields
   // Push the last field (no trailing newline)
   if (current.trim() !== '' || fields.length > 0) {
     fields.push(current.trim());
@@ -120,10 +121,11 @@ function parseCsvText(text) {
 
   // ── Step 3: map rows to objects using header row ──────────────────────────
   const headers = allRows[0].map(h => h.toLowerCase().trim());
+  if (new Set(headers).size !== headers.length || allRows.slice(1).some(r => r.length !== headers.length)) return [];
   const rows = [];
   for (let r = 1; r < allRows.length; r++) {
     const values = allRows[r];
-    const obj = {};
+    const obj = Object.create(null);
     headers.forEach((h, idx) => {
       obj[h] = values[idx] !== undefined ? values[idx] : '';
     });
