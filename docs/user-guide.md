@@ -36,7 +36,7 @@ The detail page shows:
 
 ## 5. Work on a finding
 - **Start work**: moves open to in progress.
-- **Mark fixed (send to retest)**: records that a fix was applied.
+- **Mark fixed (send to retest)**: sets awaiting_retest; it does not count as a verified fix until retest passes.
 - **Mark false positive**: type a written reason. The finding leaves the open and overdue counts.
 - **Accept risk**: admin only (needs a reason, an end date and a confirmation).
 
