@@ -1,0 +1,52 @@
+{
+  "scope": "Synthetic fixtures only; positive = duplicate or invalid row",
+  "deduplication": {
+    "cases": 100,
+    "tp": 50,
+    "tn": 50,
+    "fp": 0,
+    "fn": 0,
+    "accuracy": 1,
+    "precision": 1,
+    "recall": 1
+  },
+  "validation": {
+    "cases": 100,
+    "tp": 50,
+    "tn": 50,
+    "fp": 0,
+    "fn": 0,
+    "accuracy": 1,
+    "precision": 1,
+    "recall": 1
+  },
+  "priorityCoverage": {
+    "classesCovered": 4,
+    "totalClasses": 4,
+    "correct": 6,
+    "total": 6,
+    "expected": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical",
+      "Critical",
+      "Medium"
+    ],
+    "actual": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical",
+      "Critical",
+      "Medium"
+    ]
+  },
+  "latency": {
+    "operation": "JSON parse + deduplication + score, 1000 rows",
+    "runs": 10,
+    "medianMs": 8.464702999999993,
+    "minMs": 5.132307999999995,
+    "maxMs": 19.894569999999987
+  }
+}
