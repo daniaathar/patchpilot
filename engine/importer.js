@@ -166,8 +166,8 @@ function validateRow(row, rowNumber) {
   // Note: CSV headers are lowercased by parseCsvText, so key is 'cvss' either way.
   const cvssRaw = row['cvss'];
   if (cvssRaw !== undefined && String(cvssRaw).trim() !== '') {
-    const cvss = parseFloat(cvssRaw);
-    if (isNaN(cvss) || cvss < 0 || cvss > 10) {
+    const cvss = Number(cvssRaw);
+    if (!['number','string'].includes(typeof cvssRaw) || !/^\d+(?:\.\d+)?$/.test(String(cvssRaw).trim()) || !Number.isFinite(cvss) || cvss < 0 || cvss > 10) {
       errors.push({
         row: rowNumber,
         code: 'E_VALIDATION',
@@ -193,7 +193,7 @@ function validateRow(row, rowNumber) {
   const fsRaw = row['firstseen'] !== undefined ? row['firstseen'] : row['firstSeen'];
   if (fsRaw !== undefined && fsRaw !== null && String(fsRaw).trim() !== '') {
     const fs = String(fsRaw).trim();
-    if (!/^\d{4}-\d{2}-\d{2}/.test(fs) || isNaN(Date.parse(fs))) {
+    if (!/^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(fs) || isNaN(Date.parse(fs)) || isNaN(Date.parse(fs.slice(0,10)+'T00:00:00Z')) || new Date(fs.slice(0,10)+'T00:00:00Z').toISOString().slice(0,10) !== fs.slice(0,10)) {
       errors.push({
         row: rowNumber,
         code: 'E_VALIDATION',
@@ -207,7 +207,9 @@ function validateRow(row, rowNumber) {
   const textFields = [['title', 'title'], ['cve', 'cve'], ['asset', 'asset'], ['scanner', 'scanner']];
   for (const [display, key] of textFields) {
     const val = row[key];
-    if (val && FORMULA_DANGEROUS_CHARS.test(String(val))) {
+    if (val !== undefined && val !== null && typeof val !== 'string') {
+      errors.push({row:rowNumber,code:'E_VALIDATION',message:`Row ${rowNumber}: '${display}' must be text.`});
+    } else if (val && FORMULA_DANGEROUS_CHARS.test(String(val).trim())) {
       errors.push({
         row: rowNumber,
         code: 'E_VALIDATION',
