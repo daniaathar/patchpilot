@@ -304,10 +304,12 @@ function parseImport(text, type) {
       }
       // Normalise keys to lowercase for uniform validation
       rawRows = parsed.map((item, idx) => {
-        const lower = {};
+        if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error(`Row ${idx + 1} must be an object.`);
+        const lower = Object.create(null);
         for (const key of Object.keys(item)) {
-          lower[key.toLowerCase()] = item[key];
-          lower[key] = item[key]; // keep original casing too
+          const normalized = key.toLowerCase();
+          if (Object.hasOwn(lower, normalized)) throw new Error(`Row ${idx+1}: duplicate field name.`);
+          lower[normalized] = item[key];
         }
         lower.__rowNumber = idx + 1;
         return lower;
